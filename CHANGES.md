@@ -1,5 +1,9 @@
 # Changelog
 
+**0.8.3** (2026-12-21)
+  * Extended the section "Why not Django signals?" in the documentation with the technical differences:
+    processing order, command ownership, returned messages, failure handling and when not to use queuebie
+
 **0.8.2** (2026-12-02)
   * Declared the licence as an SPDX expression with `license-files` instead of the licence classifier; the build
     requires `hatchling>=1.27`
