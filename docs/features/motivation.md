@@ -64,8 +64,9 @@ the next signal themselves.
 
 ## Failure handling
 
-`handle_message()` processes the whole chain inside a single `transaction.atomic()` block. If any handler raises an
-exception, every database change of the chain is rolled back and the exception reaches the caller.
+`handle_message()` processes the whole chain inside a single `transaction.atomic()` block on the default database. If
+any handler raises an exception, every change the chain made there is rolled back and the exception reaches the caller.
+Writes to other database aliases need a transaction of their own.
 
 With signals, it depends on the caller. `Signal.send()` stops at the first failing receiver, so the remaining receivers
 don't run, while the change which sent the signal may already be written, unless the caller wrapped it in a transaction
